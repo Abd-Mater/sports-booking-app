@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ── Global resets & custom utilities ── */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+/* Hide scrollbars globally for horizontal scroll (Flutter ListView behavior) */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade-in animation for screens */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+/* Electric green glow pulse (for CTA buttons) */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(57, 255, 20, 0.5);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Smooth font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #0d0d0d;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* RTL: Arabic text gets system Arabic fonts for better legibility */
+:root[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: "Segoe UI", "Tahoma", "Arial", "Helvetica Neue", sans-serif;
+  letter-spacing: 0; /* Arabic doesn't use tracking */
+}
+
+/* RTL: Flip horizontal scroll directions */
+[dir="rtl"] .scrollbar-none {
+  direction: rtl;
+}
+
+/* RTL: Smooth transition when switching language */
+html {
+  transition: none;
+}
+
+/* Language switcher glow */
+@keyframes lang-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.lang-toggle-pop {
+  animation: lang-pop 0.2s ease-out;
+}
+
+/* Prevent body scroll bleed-through on mobile */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* ── Shimmer / Skeleton loading animation ── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* ── Firebase green glow for live badges ── */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.live-dot {
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
